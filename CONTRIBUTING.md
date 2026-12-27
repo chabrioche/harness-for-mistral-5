@@ -28,7 +28,12 @@ The tree shows only the main files and folders.
 ```
 
 OpenCode finds the agents and skills through the links in `.opencode/`, and Mistral Vibe through those in `.vibe/`.
-When you add an agent or a skill, you do not need to change these folders.
+When you add a skill, you do not need to change these folders. When you add an agent, add its two links in `.vibe/`:
+
+```sh
+ln -s ../../agents/<agent-name>.toml .vibe/agents/<agent-name>.toml
+ln -s ../../agents/<agent-name>.md .vibe/prompts/<agent-name>.md
+```
 
 ## Rules
 
@@ -68,8 +73,8 @@ Instructions of the agent.
 
 ### Settings for Mistral Vibe
 
-Vibe reads the settings of an agent in `agents/<agent-name>.toml`, and its instructions in the `.md` file, through the
-link `.vibe/prompts`. When you change the `description` or the `permission` of an agent, change its `.toml` file too:
+Vibe reads the settings of an agent in `.vibe/agents/<agent-name>.toml`, and its instructions in
+`.vibe/prompts/<agent-name>.md`. Both are links to the files in `agents/`. When you change the `description` or the `permission` of an agent, change its `.toml` file too:
 
 - `description` is the same text, of 300 characters at most.
 - `"edit": "deny"` becomes `edit` and `write_file` in `disabled_tools`, and `"question": "deny"` becomes

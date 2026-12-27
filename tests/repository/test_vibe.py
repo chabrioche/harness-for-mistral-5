@@ -16,8 +16,11 @@ TOOLS = {"edit": ["edit", "write_file"], "question": ["ask_user_question"]}
 
 class Vibe(unittest.TestCase):
     def test_links(self):
-        for link, folder in {"agents": "agents", "prompts": "agents", "skills": "skills"}.items():
-            self.assertEqual((ROOT / ".vibe" / link).readlink(), Path("..") / folder)
+        self.assertEqual((ROOT / ".vibe/skills").readlink(), Path("../skills"))
+        for folder, extension in {"agents": "toml", "prompts": "md"}.items():
+            links = {link.name: link.readlink() for link in (ROOT / ".vibe" / folder).iterdir()}
+            self.assertEqual(links, {file.name: Path("../../agents") / file.name
+                                     for file in (ROOT / "agents").glob(f"*.{extension}")})
 
     def test_settings_match_the_agents(self):
         agents = {path.stem for path in (ROOT / "agents").glob("*.md")}
