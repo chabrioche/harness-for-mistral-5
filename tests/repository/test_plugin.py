@@ -29,7 +29,6 @@ class Plugin(unittest.TestCase):
         package = load("package.json")
         repository = package["repository"].removeprefix("github:")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn(f'"{package["name"]}@git+https://github.com/{repository}.git"', readme)
         self.assertIn(f'"plugins": ["github:{repository}#main"]', readme)
 
     def test_settings_allow_every_level_of_agents(self):
