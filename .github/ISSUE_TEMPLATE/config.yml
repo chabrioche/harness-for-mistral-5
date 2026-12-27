@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Harness Workbench
+    url: https://github.com/chabrioche/harness-workbench/issues
+    about: For the tool that tests this harness, its scenarios and its rubrics, write there.

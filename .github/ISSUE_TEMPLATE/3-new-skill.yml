@@ -15,12 +15,30 @@ body:
     validations:
       required: true
   - type: textarea
+    id: need
+    attributes:
+      label: What goes wrong without it?
+      description: What does the model do badly today? If you have seen it, give an example.
+    validations:
+      required: true
+  - type: textarea
     id: purpose
     attributes:
       label: What does the skill do?
-      description: Give one or two examples of when to use it.
     validations:
       required: true
+  - type: textarea
+    id: trigger
+    attributes:
+      label: When does it start, and when does it stay out?
+      description: Give one or two requests of each kind.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How can we see that it helps?
+      description: What must be better in the work of the agent, with the skill than without it?
   - type: textarea
     id: source
     attributes:

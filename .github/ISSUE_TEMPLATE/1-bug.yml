@@ -1,5 +1,5 @@
 name: Bug
-description: Something does not work.
+description: The installation, the plugin, a setting or a script does not work.
 labels: ["bug"]
 body:
   - type: markdown
@@ -7,33 +7,36 @@ body:
       value: |
         Thank you for your help! Simple English is fine.
         This page is public: do not write passwords, keys or private information.
+        If an agent or a skill starts but does the wrong thing, use the form "Wrong behavior" instead.
   - type: input
     id: part
     attributes:
       label: Which part has the problem?
-      description: The name of an agent, a skill or a file.
-      placeholder: project-memory
+      description: The name of a file, an agent or a skill.
+      placeholder: hooks/opencode.mjs
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool do you use?
+      options:
+        - OpenCode
+        - Mistral Vibe
+        - Both
+        - None, the problem is in the repository
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Which version of OpenCode do you use?
-      description: Run `opencode --version`.
-    validations:
-      required: true
-  - type: input
-    id: model
-    attributes:
-      label: Which model do you use?
-      description: Write "I do not know" if you are not sure.
-    validations:
-      required: true
+      label: Which version of the tool do you use?
+      description: Run `opencode --version` or `vibe --version`.
   - type: textarea
     id: problem
     attributes:
       label: What happened?
-      description: Write what you asked, what you got, and the error message if there is one.
+      description: Write what you did, what you got, and the error message if there is one.
     validations:
       required: true
   - type: textarea
