@@ -16,6 +16,7 @@ The tree shows only the main files and folders.
 │   ├── request-clarification/     # Makes a vague request clear
 │   ├── root-cause-analysis/       # Finds why something goes wrong
 │   ├── step-by-step-change/       # Carries out a large change safely
+│   ├── synthesizable-rtl/         # Avoids the faults of RTL that no tool reports
 │   └── test-driven-development/   # Proves that a change works
 ├── docs/                          # Specifications
 ├── tests/                         # Tests of the plugin and of the script

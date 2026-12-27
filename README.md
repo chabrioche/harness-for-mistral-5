@@ -164,6 +164,12 @@ A skill is a method that an agent loads when it needs it.
     <td>Carries out a large change in small steps that each leave the project working, and compares it before and after.</td>
     <td>Starts only when you ask for it. Goes back to the last good step after two failed attempts.</td>
   </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/skill-synthesizable-rtl.svg" width="80"></td>
+    <td><a href="skills/synthesizable-rtl"><b>synthesizable-rtl</b></a></td>
+    <td>For SystemVerilog and Verilog. Looks for what the lint, the synthesis and the simulation do not report: a sum that wraps, a parameter that the module cannot serve, a signal between two clocks.</td>
+    <td>Starts when you ask for a change in the RTL. Not for a testbench alone, nor for a driver. <a href="https://github.com/chabrioche/harness-workbench/blob/main/docs/harness/results/2026-12-27-synthesizable-rtl.md">Tested on one project</a>.</td>
+  </tr>
 </table>
 
 ## Tested in a workbench
@@ -176,7 +182,8 @@ several times on a Mistral model, and another model grades every run. A change t
 is kept when the results show that it helps.
 
 > [!NOTE]
-> The runs were graded by `claude-sonnet-5-6`, and the results were diagnosed by `claude-opus-5-6`.
+> The runs were graded by `claude-sonnet-5-6`, and those of `synthesizable-rtl` by `claude-opus-5-6`, which also
+> diagnosed the results.
 
 ## Install
 
