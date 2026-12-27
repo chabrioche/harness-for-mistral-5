@@ -23,7 +23,7 @@ The tree shows only the main files and folders.
 ├── package.json                   # Plugin: description
 ├── hooks/                         # Plugin: gives the agents, the skills and AGENTS.md to each session
 ├── .opencode/                     # OpenCode: links and settings
-├── .vibe/                         # Mistral Vibe: links
+├── .vibe/                         # Mistral Vibe: links and settings
 └── .github/                       # Tests on GitHub and issue forms
 ```
 
@@ -69,7 +69,7 @@ Instructions of the agent.
   - The last rule that matches wins: put `"*"` first, then the exceptions.
   - Do not write `"bash": "allow"`. It would replace a user's choice to be asked before each command.
 - `name` is the file name without `.md`.
-- Do not write a model in the file. Set it in `.opencode/opencode.json`.
+- Do not write a model in the file. Set it in `.opencode/opencode.json`, and in the `.toml` file for Mistral Vibe.
 
 ### Settings for Mistral Vibe
 
@@ -77,6 +77,9 @@ Vibe reads the settings of an agent in `.vibe/agents/<agent-name>.toml`, and its
 `.vibe/prompts/<agent-name>.md`. Both are links to the files in `agents/`. When you change the `description` or the `permission` of an agent, change its `.toml` file too:
 
 - `description` is the same text, of 300 characters at most.
+- `active_model` and `thinking` follow the model of the agent in `.opencode/opencode.json`. `active_model` is an `alias`
+  of `.vibe/config.toml`, which also sets the model of the default agent. Vibe rejects an agent whose model it does not
+  know.
 - `"edit": "deny"` becomes `edit` and `write_file` in `disabled_tools`, and `"question": "deny"` becomes
   `ask_user_question`.
 - `"git push *": "deny"` becomes `git push` in the `denylist` of `[tools.bash]`.
