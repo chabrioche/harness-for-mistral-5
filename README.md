@@ -2,15 +2,15 @@
 
 <h1><img alt="Agentic Harness for Mistral 5" src="docs/images/hero.svg" width="100%"></h1>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/chabrioche/harness-for-mistral-5/ci.yml?branch=main&style=flat-square&label=CI&labelColor=101a33)](https://github.com/chabrioche/harness-for-mistral-5/actions/workflows/ci.yml)
-[![Made for Mistral Vibe](https://img.shields.io/badge/made_for-Mistral_Vibe-0b4fa8?style=flat-square&labelColor=101a33&logo=mistralai&logoColor=white)](https://docs.mistral.ai/vibe/code/overview)
-[![Made for OpenCode v2](https://img.shields.io/badge/made_for-OpenCode_v2-0b4fa8?style=flat-square&labelColor=101a33&logo=opencode&logoColor=white)](https://opencode.ai/docs)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-2468cc?style=flat-square&labelColor=101a33)](LICENSE)
+<a href="https://github.com/chabrioche/harness-for-mistral-5/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chabrioche/harness-for-mistral-5/actions/workflows/ci.yml/badge.svg?branch=main" height="26"></a>
+<a href="https://docs.mistral.ai/vibe/code/overview"><img alt="Made for Mistral Vibe" src="docs/images/badges/made-for.svg" height="26"></a>
+<a href="https://opencode.ai/docs"><img alt="Made for OpenCode v2" src="docs/images/badges/made-for-opencode-v2.svg" height="26"></a>
+<a href="LICENSE"><img alt="License: Apache 2.0" src="docs/images/badges/license.svg" height="26"></a>
 
-[![RTL in SystemVerilog: in progress](https://img.shields.io/badge/RTL-in_progress-2468cc?style=flat-square&labelColor=101a33)](docs/development/skills/specs/synthesizable-rtl-specs.md)
-![RTL verification: planned](https://img.shields.io/badge/RTL_verification-planned-5a6680?style=flat-square&labelColor=101a33)
-![FPGA timing: planned](https://img.shields.io/badge/FPGA_timing-planned-5a6680?style=flat-square&labelColor=101a33)
-![embedded C: planned](https://img.shields.io/badge/embedded_C-planned-5a6680?style=flat-square&labelColor=101a33)
+<a href="docs/development/skills/specs/synthesizable-rtl-specs.md"><img alt="RTL in SystemVerilog: in progress" src="docs/images/badges/rtl.svg" height="26"></a>
+<img alt="RTL verification: planned" src="docs/images/badges/rtl-verification.svg" height="26">
+<img alt="FPGA timing: planned" src="docs/images/badges/fpga-timing.svg" height="26">
+<img alt="embedded C: planned" src="docs/images/badges/embedded-c.svg" height="26">
 
 </div>
 
