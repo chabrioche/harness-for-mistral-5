@@ -187,7 +187,7 @@ the README of the project. Read [the details](https://github.com/chabrioche/harn
 Read [all the scenarios](https://github.com/chabrioche/harness-workbench/tree/main/inputs/scenarios) in the workbench.
 
 > [!NOTE]
-> The scenarios were evaluated and diagnosed by `claude-opus-5.6`.
+> The runs were graded by `claude-sonnet-5-6`, and the results were diagnosed by `claude-opus-5-6`.
 
 ## Install
 
