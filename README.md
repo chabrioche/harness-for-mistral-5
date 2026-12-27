@@ -7,6 +7,18 @@
 [![Made for OpenCode v2](https://img.shields.io/badge/made_for-OpenCode_v2-fa500f?style=flat-square&labelColor=18181b&logo=opencode&logoColor=white)](https://opencode.ai/docs)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-ff8204?style=flat-square&labelColor=18181b)](LICENSE)
 
+[![Method: plans and reviews](https://img.shields.io/badge/method-plans_and_reviews-fa500f?style=flat-square&labelColor=18181b)](#the-a-team)
+[![Method: project memory](https://img.shields.io/badge/method-project_memory-fa500f?style=flat-square&labelColor=18181b)](skills/project-memory)
+[![Method: clarification](https://img.shields.io/badge/method-clarification-fa500f?style=flat-square&labelColor=18181b)](skills/request-clarification)
+[![Method: test-driven development](https://img.shields.io/badge/method-test--driven_development-fa500f?style=flat-square&labelColor=18181b)](skills/test-driven-development)
+[![Method: root cause analysis](https://img.shields.io/badge/method-root_cause_analysis-fa500f?style=flat-square&labelColor=18181b)](skills/root-cause-analysis)
+[![Method: step-by-step change](https://img.shields.io/badge/method-step--by--step_change-fa500f?style=flat-square&labelColor=18181b)](skills/step-by-step-change)
+
+[![RTL in SystemVerilog: in progress](https://img.shields.io/badge/RTL-in_progress-ff8204?style=flat-square&labelColor=18181b)](docs/development/skills/specs/synthesizable-rtl-specs.md)
+![RTL verification: planned](https://img.shields.io/badge/RTL_verification-planned-71717a?style=flat-square&labelColor=18181b)
+![FPGA timing: planned](https://img.shields.io/badge/FPGA_timing-planned-71717a?style=flat-square&labelColor=18181b)
+![embedded C: planned](https://img.shields.io/badge/embedded_C-planned-71717a?style=flat-square&labelColor=18181b)
+
 </div>
 
 **Small models need a good method.**
