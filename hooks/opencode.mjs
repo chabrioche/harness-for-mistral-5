@@ -1,5 +1,5 @@
 // OpenCode plugin: adds the agents, the skills and the rules of AGENTS.md to each session.
-// OpenCode 2 calls setup(), OpenCode 1 calls server().
+// It needs OpenCode 2, which calls setup().
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -20,7 +20,7 @@ function readMarkdown(...file) {
   }
 }
 
-// The agent files use the names of OpenCode 1, which OpenCode 2 also reads in a file, but not from a plugin.
+// OpenCode reads the names of the agent files in a file, but not from a plugin.
 const ACTIONS = { bash: "shell", task: "subagent" }
 
 const rules = (permission) =>
@@ -65,25 +65,4 @@ async function setup(ctx) {
   })
 }
 
-const server = async () => ({
-  config: async (config) => {
-    config.instructions = [...(config.instructions ?? []), path.join(root, "AGENTS.md")]
-    config.skills = { ...config.skills, paths: [...(config.skills?.paths ?? []), path.join(root, "skills")] }
-    // The Orchestrator calls the Builder and the Analyzer, which call the Helper: this needs three levels.
-    config.subagent_depth = Math.max(config.subagent_depth ?? 0, 3)
-    config.agent ??= {}
-    for (const { name, description, body, permission } of agents()) {
-      const own = config.agent[name]
-      // The user's own settings, such as a model or the permission of one tool, win.
-      config.agent[name] = {
-        description,
-        mode: "subagent",
-        prompt: body,
-        ...own,
-        permission: { ...permission, ...own?.permission },
-      }
-    }
-  },
-})
-
-export default { id: "agentic-harness", setup, server }
+export default { id: "agentic-harness", setup }

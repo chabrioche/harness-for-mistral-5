@@ -94,7 +94,6 @@ The settings for OpenCode (those for Mistral Vibe are in [`.vibe/config.toml`](.
 {
   "$schema" : "https://opencode.ai/config.json",
   "model"   : "mistral/mistral-5-flash#high",
-  "subagent_depth": 3,
   "experimental": {"subagent_depth": 3},
   "agents": {
     "analyzer"     : {"mode": "subagent", "model": "mistral/mistral-5-flash#max"},
@@ -176,7 +175,7 @@ is kept when the results show that it helps.
 
 ### OpenCode
 
-In the `opencode.json` of your project, with OpenCode 2:
+It needs OpenCode 2. In the `opencode.json` of your project:
 
 ```json
 {

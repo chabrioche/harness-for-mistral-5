@@ -64,7 +64,7 @@ class Plugin(unittest.TestCase):
         return json.loads(done.stdout)
 
     @unittest.skipUnless(shutil.which("node"), "needs Node.js")
-    def test_opencode_2_gets_the_agents_the_skills_and_the_rules(self):
+    def test_opencode_gets_the_agents_the_skills_and_the_rules(self):
         result = self.run_plugin("""
             const base = { action: "*", resource: "*", effect: "allow" }
             const agents = { builder: { mode: "primary", model: "mine", description: "mine", permissions: [base] } }
