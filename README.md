@@ -120,7 +120,7 @@ A skill is a method that an agent loads when it needs it.
     <td width="80"><img alt="" src="docs/images/skill-test-driven-development.svg" width="80"></td>
     <td><a href="skills/test-driven-development"><b>test-driven-development</b></a></td>
     <td>Writes a check first, sees it fail, then does the work until it passes. For code, and for anything that can be checked.</td>
-    <td>Never weakens a check to make it pass. Not used when the behavior stays the same.</td>
+    <td>Starts only when you ask for it. Never weakens a check to make it pass.</td>
   </tr>
 </table>
 
@@ -135,11 +135,14 @@ is kept when the results show that it helps.
 
 ### Results
 
-**No run yet.** This table is ready for the first results.
+**First results, on 2026-12-27:** test-driven development only, with `mistral-5-flash` in OpenCode 2.6.7. Five scenarios ran
+8 times each, and the sixth only once. All 41 runs succeeded, graded by `claude-sonnet-5-6`. A run succeeds when no
+criterion fails, so some work was only partly done: for example, 6 runs of 8 with the method forgot to add the new option to
+the README of the project. Read [the details](https://github.com/chabrioche/harness-workbench/blob/main/docs/harness/results/2026-12-27-test-driven-development.md).
 
 <!-- To fill it in: run `./hwb run --baseline` then `./hwb card` in Harness Workbench. In harness-card.md, take the
      success rate of each scenario, then write the average of each group, such as "75%".
-     Then replace "No run yet" with the date, the version of the harness, the models and the runs per scenario. -->
+     Then update the text above with the date, the models and the runs per scenario. -->
 
 <table>
   <tr>
@@ -168,19 +171,19 @@ is kept when the results show that it helps.
   </tr>
   <tr>
     <td>Test-driven development</td>
-    <td align="center">5</td>
-    <td align="center">–</td>
+    <td align="center">6</td>
+    <td align="center">100%</td>
     <td align="center">–</td>
   </tr>
   <tr>
     <td><b>All</b></td>
-    <td align="center"><b>39</b></td>
+    <td align="center"><b>40</b></td>
     <td align="center">–</td>
     <td align="center">–</td>
   </tr>
 </table>
 
-n/a: these scenarios only make sense with the harness.
+–: not measured yet. n/a: these scenarios only make sense with the harness.
 Read [all the scenarios](https://github.com/chabrioche/harness-workbench/tree/main/inputs/scenarios) in the workbench.
 
 > [!NOTE]
