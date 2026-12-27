@@ -1,21 +1,41 @@
+<div align="center">
+
 <h1><img alt="Agentic Harness for Mistral 5" src="docs/images/hero.svg" width="100%"></h1>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/chabrioche/harness-for-mistral-5/ci.yml?branch=main&style=flat-square&label=CI&labelColor=18181b)](https://github.com/chabrioche/harness-for-mistral-5/actions/workflows/ci.yml)
 [![Made for OpenCode](https://img.shields.io/badge/made_for-OpenCode-fa500f?style=flat-square&labelColor=18181b&logo=opencode&logoColor=white)](https://opencode.ai/docs)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-ff8204?style=flat-square&labelColor=18181b)](LICENSE)
 
+</div>
+
 **Small models need a good method.**
 
-A small model can get lost when one conversation has to understand, plan, code and check.
-This harness is a team of agents for Mistral models. It gives them a method:
+A small `model` can get `lost` when one conversation has to `understand`, `plan`, `code` and `check`.
+
+This harness is a team of agents for Mistral models. The goal is to allow the user to remain in 
+`control` of the workflow and to incorporate an `engineering loop` — process that `frontier` models 
+perform natively:
+
+<div align="center">
+
+```txt
+action: user-demand → plan → build → review → feedback → replan
+```
+
+</div>
+
+It gives the following method:
 
 - **One role each.** An agent gets one narrow job, and only what it needs to do it.
 - **A plan first.** The work is cut into small tasks that can each be checked.
 - **A second look.** Another agent can review every build and every fix.
 
-[You stay in control](https://github.com/chabrioche/lets-talk-about-engineering-stuff/discussions/2): you choose if you want a plan, who writes it and who carries it out.
+> [!NOTE]
+> This harness is `skill-centric`; agents serve solely to split the context — separating the `planning`,
+> `building`, and `review` phases into distinct contexts — in order to minimize hallucinations as much as
+> possible.
 
-## The team
+## The A team
 
 <table>
   <tr>
@@ -60,6 +80,24 @@ OpenCode enforces the main limits: an agent that only reads has no tool to edit 
 commit, push or call an agent outside its role. They keep the other tools, such as commands to run the tests.
 
 See [how they work together](docs/development/agents/specs/harness-flow.svg) in one diagram.
+
+> [!IMPORTANT]
+> This harness has been tested with `mistral-5-flash`.
+
+```json
+{
+  "$schema" : "https://opencode.ai/config.json",
+  "model"   : "mistral/mistral-5-flash#high",
+  "subagent_depth": 3,
+  "experimental": {"subagent_depth": 3},
+  "agents": {
+    "analyzer"     : {"mode": "subagent", "model": "mistral/mistral-5-flash#max"},
+    "builder"      : {"mode": "subagent", "model": "mistral/mistral-5-flash#high"},
+    "orchestrator" : {"mode": "subagent", "model": "mistral/mistral-5-flash#high"},
+    "helper"       : {"mode": "subagent", "model": "mistral/mistral-5-flash#high"}
+  }
+}
+```
 
 ## The skills
 
