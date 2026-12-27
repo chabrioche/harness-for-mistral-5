@@ -3,8 +3,8 @@
 <h1><img alt="Agentic Harness for Mistral 5" src="docs/images/hero.svg" width="100%"></h1>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/chabrioche/harness-for-mistral-5/ci.yml?branch=main&style=flat-square&label=CI&labelColor=18181b)](https://github.com/chabrioche/harness-for-mistral-5/actions/workflows/ci.yml)
-[![Made for OpenCode](https://img.shields.io/badge/made_for-OpenCode-fa500f?style=flat-square&labelColor=18181b&logo=opencode&logoColor=white)](https://opencode.ai/docs)
 [![Made for Mistral Vibe](https://img.shields.io/badge/made_for-Mistral_Vibe-fa500f?style=flat-square&labelColor=18181b&logo=mistralai&logoColor=white)](https://docs.mistral.ai/vibe/code/overview)
+[![Made for OpenCode](https://img.shields.io/badge/made_for-OpenCode-fa500f?style=flat-square&labelColor=18181b&logo=opencode&logoColor=white)](https://opencode.ai/docs)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-ff8204?style=flat-square&labelColor=18181b)](LICENSE)
 
 </div>
@@ -105,6 +105,17 @@ The settings for OpenCode (those for Mistral Vibe are in [`.vibe/config.toml`](.
 }
 ```
 
+```toml
+# Same models as in .opencode/opencode.json. The model of each agent is in agents/<agent-name>.toml.
+active_model = "mistral-5-0-flash"
+
+[[models]]
+name = "mistral-5-0-flash"
+provider = "mistral"
+alias = "mistral-5-0-flash"
+thinking = "high"
+```
+
 ## The skills
 
 A skill is a method that an agent loads when it needs it.
@@ -171,12 +182,6 @@ In the `opencode.json` of your project, with OpenCode 2:
   "plugins": ["github:chabrioche/harness-for-mistral-5#main"],
   "experimental": { "subagent_depth": 3 }
 }
-```
-
-With OpenCode 1:
-
-```json
-{ "plugin": ["agentic-harness@git+https://github.com/chabrioche/harness-for-mistral-5.git"] }
 ```
 
 Then start a new session. See how to [update and remove it](CONTRIBUTING.md#plugin).
