@@ -4,6 +4,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/chabrioche/harness-for-mistral-5/ci.yml?branch=main&style=flat-square&label=CI&labelColor=18181b)](https://github.com/chabrioche/harness-for-mistral-5/actions/workflows/ci.yml)
 [![Made for OpenCode](https://img.shields.io/badge/made_for-OpenCode-fa500f?style=flat-square&labelColor=18181b&logo=opencode&logoColor=white)](https://opencode.ai/docs)
+[![Made for Mistral Vibe](https://img.shields.io/badge/made_for-Mistral_Vibe-fa500f?style=flat-square&labelColor=18181b&logo=mistralai&logoColor=white)](https://docs.mistral.ai/vibe/code/overview)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-ff8204?style=flat-square&labelColor=18181b)](LICENSE)
 
 </div>
@@ -76,13 +77,17 @@ It gives the following method:
   </tr>
 </table>
 
-OpenCode enforces the main limits: an agent that only reads has no tool to edit files, and no subagent can
-commit, push or call an agent outside its role. They keep the other tools, such as commands to run the tests.
+OpenCode and Mistral Vibe enforce the main limits: an agent that only reads cannot use the tools that edit files, and no
+subagent can commit, push or call an agent outside its role. They keep the other tools, such as commands to run the
+tests. In Vibe, the `auto-approve` policy lifts the ban on commits and pushes.
 
 See [how they work together](docs/development/agents/specs/harness-flow.svg) in one diagram.
 
 > [!IMPORTANT]
-> This harness has been tested with `mistral-5-flash`.
+> This harness has been tested with `mistral-5-flash`, in OpenCode. In Mistral Vibe, it has not been tested with a real
+> model yet.
+
+The settings for OpenCode:
 
 ```json
 {
@@ -156,6 +161,8 @@ is kept when the results show that it helps.
 
 ## Install
 
+### OpenCode
+
 In the `opencode.json` of your project, with OpenCode 2:
 
 ```json
@@ -172,6 +179,11 @@ With OpenCode 1:
 ```
 
 Then start a new session. See how to [update and remove it](CONTRIBUTING.md#plugin).
+
+### Mistral Vibe
+
+Copy `AGENTS.md`, `agents/`, `skills/` and `.vibe/` into your project, trust its folder, then start
+a new session. The agents use the model of the session. See [what differs](CONTRIBUTING.md#mistral-vibe).
 
 ## License
 

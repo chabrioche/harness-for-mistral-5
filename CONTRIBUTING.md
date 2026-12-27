@@ -10,7 +10,7 @@ The tree shows only the main files and folders.
 ├── README.md                      # Presentation of the project
 ├── CONTRIBUTING.md                # This file
 ├── LICENSE                        # Apache 2.0 license
-├── agents/                        # The agents: one file per agent
+├── agents/                        # The agents: one .md file per agent, and its .toml settings for Mistral Vibe
 ├── skills/                        # The skills: one folder per skill
 │   ├── project-memory/            # Keeps knowledge between sessions
 │   ├── request-clarification/     # Makes a vague request clear
@@ -23,17 +23,18 @@ The tree shows only the main files and folders.
 ├── package.json                   # Plugin: description
 ├── hooks/                         # Plugin: gives the agents, the skills and AGENTS.md to each session
 ├── .opencode/                     # OpenCode: links and settings
+├── .vibe/                         # Mistral Vibe: links
 └── .github/                       # Tests on GitHub and issue forms
 ```
 
-OpenCode finds the agents and skills through the links in `.opencode/`.
-When you add an agent or a skill, you do not need to change this folder.
+OpenCode finds the agents and skills through the links in `.opencode/`, and Mistral Vibe through those in `.vibe/`.
+When you add an agent or a skill, you do not need to change these folders.
 
 ## Rules
 
 - Write all files in English.
 - Edit agents in `agents/` and skills in `skills/`. Do not edit them through the links.
-- `AGENTS.md`, `agents/`, `skills/` and `.opencode/` come from the workbench. See
+- `AGENTS.md`, `agents/`, `skills/`, `.opencode/` and `.vibe/` come from the workbench. See
   [how they are updated](#update-the-harness).
 - `AGENTS.md` must work in any project. Put the rules of this repository here, not in `AGENTS.md`.
 
@@ -64,6 +65,16 @@ Instructions of the agent.
   - Do not write `"bash": "allow"`. It would replace a user's choice to be asked before each command.
 - `name` is the file name without `.md`.
 - Do not write a model in the file. Set it in `.opencode/opencode.json`.
+
+### Settings for Mistral Vibe
+
+Vibe reads the settings of an agent in `agents/<agent-name>.toml`, and its instructions in the `.md` file, through the
+link `.vibe/prompts`. When you change the `description` or the `permission` of an agent, change its `.toml` file too:
+
+- `description` is the same text, of 300 characters at most.
+- `"edit": "deny"` becomes `edit` and `write_file` in `disabled_tools`, and `"question": "deny"` becomes
+  `ask_user_question`.
+- `"git push *": "deny"` becomes `git push` in the `denylist` of `[tools.bash]`.
 
 ## Skill format
 
@@ -163,6 +174,13 @@ the plugin. In OpenCode 2, a plugin cannot: set `experimental.subagent_depth` to
 
 If it does not allow them, the harness still works: the default agent calls the Builder and the
 Analyzer itself. If they cannot call the Helper, they do its work themselves.
+
+## Mistral Vibe
+
+- An agent that was called cannot call another one. The Orchestrator then returns its schedule, and the default agent
+  calls the Builder and the Analyzer itself. Only the default agent can call the Helper.
+- With the approval policy `auto-approve`, Vibe ignores the `denylist`: only their instructions keep the agents from
+  committing or pushing. The tools in `disabled_tools` stay denied.
 
 ## Symbolic links on Windows
 
