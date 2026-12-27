@@ -13,6 +13,9 @@ The tree shows only the main files and folders.
 ├── agents/                        # The agents: one file per agent
 ├── skills/                        # The skills: one folder per skill
 │   ├── project-memory/            # Keeps knowledge between sessions
+│   ├── request-clarification/     # Makes a vague request clear
+│   ├── root-cause-analysis/       # Finds why something goes wrong
+│   ├── step-by-step-change/       # Carries out a large change safely
 │   └── test-driven-development/   # Proves that a change works
 ├── docs/                          # Specifications
 ├── tests/                         # Tests of the plugin

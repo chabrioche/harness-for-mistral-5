@@ -122,6 +122,24 @@ A skill is a method that an agent loads when it needs it.
     <td>Writes a check first, sees it fail, then does the work until it passes. For code, and for anything that can be checked.</td>
     <td>Starts only when you ask for it. Never weakens a check to make it pass.</td>
   </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/skill-request-clarification.svg" width="80"></td>
+    <td><a href="skills/request-clarification"><b>request-clarification</b></a></td>
+    <td>Turns a vague request into a need that you agree on, before any plan. Looks for the answers in the project first, then asks what only you know.</td>
+    <td>Starts only when you ask for it. Asks four questions at most in one go, and changes no file of the project.</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/skill-root-cause-analysis.svg" width="80"></td>
+    <td><a href="skills/root-cause-analysis"><b>root-cause-analysis</b></a></td>
+    <td>Reproduces a problem, tests one possible cause at a time, and proves the real one.</td>
+    <td>Starts when you ask for a cause, or when a first fix did not work. Fixes only if you ask for it.</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/skill-step-by-step-change.svg" width="80"></td>
+    <td><a href="skills/step-by-step-change"><b>step-by-step-change</b></a></td>
+    <td>Carries out a large change in small steps that each leave the project working, and compares it before and after.</td>
+    <td>Starts only when you ask for it. Goes back to the last good step after two failed attempts.</td>
+  </tr>
 </table>
 
 ## Tested in a workbench
@@ -139,6 +157,8 @@ is kept when the results show that it helps.
 8 times each, and the sixth only once. All 41 runs succeeded, graded by `claude-sonnet-5-6`. A run succeeds when no
 criterion fails, so some work was only partly done: for example, 6 runs of 8 with the method forgot to add the new option to
 the README of the project. Read [the details](https://github.com/chabrioche/harness-workbench/blob/main/docs/harness/results/2026-12-27-test-driven-development.md).
+
+The skills `request-clarification`, `root-cause-analysis` and `step-by-step-change` are new: no run has shown yet that they help.
 
 <!-- To fill it in: run `./hwb run --baseline` then `./hwb card` in Harness Workbench. In harness-card.md, take the
      success rate of each scenario, then write the average of each group, such as "75%".
@@ -176,8 +196,26 @@ the README of the project. Read [the details](https://github.com/chabrioche/harn
     <td align="center">–</td>
   </tr>
   <tr>
+    <td>Request clarification</td>
+    <td align="center">2</td>
+    <td align="center">–</td>
+    <td align="center">–</td>
+  </tr>
+  <tr>
+    <td>Root cause analysis</td>
+    <td align="center">2</td>
+    <td align="center">–</td>
+    <td align="center">–</td>
+  </tr>
+  <tr>
+    <td>Step-by-step change</td>
+    <td align="center">2</td>
+    <td align="center">–</td>
+    <td align="center">–</td>
+  </tr>
+  <tr>
     <td><b>All</b></td>
-    <td align="center"><b>40</b></td>
+    <td align="center"><b>46</b></td>
     <td align="center">–</td>
     <td align="center">–</td>
   </tr>
