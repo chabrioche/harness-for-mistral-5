@@ -4,7 +4,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/chabrioche/harness-for-mistral-5/ci.yml?branch=main&style=flat-square&label=CI&labelColor=18181b)](https://github.com/chabrioche/harness-for-mistral-5/actions/workflows/ci.yml)
 [![Made for Mistral Vibe](https://img.shields.io/badge/made_for-Mistral_Vibe-fa500f?style=flat-square&labelColor=18181b&logo=mistralai&logoColor=white)](https://docs.mistral.ai/vibe/code/overview)
-[![Made for OpenCode](https://img.shields.io/badge/made_for-OpenCode-fa500f?style=flat-square&labelColor=18181b&logo=opencode&logoColor=white)](https://opencode.ai/docs)
+[![Made for OpenCode v2](https://img.shields.io/badge/made_for-OpenCode_v2-fa500f?style=flat-square&labelColor=18181b&logo=opencode&logoColor=white)](https://opencode.ai/docs)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-ff8204?style=flat-square&labelColor=18181b)](LICENSE)
 
 </div>
@@ -94,7 +94,6 @@ The settings for OpenCode (those for Mistral Vibe are in [`.vibe/config.toml`](.
 {
   "$schema" : "https://opencode.ai/config.json",
   "model"   : "mistral/mistral-5-flash#high",
-  "subagent_depth": 3,
   "experimental": {"subagent_depth": 3},
   "agents": {
     "analyzer"     : {"mode": "subagent", "model": "mistral/mistral-5-flash#max"},
@@ -176,7 +175,7 @@ is kept when the results show that it helps.
 
 ### OpenCode
 
-In the `opencode.json` of your project, with OpenCode 2:
+It needs OpenCode 2. In the `opencode.json` of your project:
 
 ```json
 {
