@@ -183,6 +183,9 @@ is kept when the results show that it helps.
 n/a: these scenarios only make sense with the harness.
 Read [all the scenarios](https://github.com/chabrioche/harness-workbench/tree/main/inputs/scenarios) in the workbench.
 
+> [!NOTE]
+> The scenarios were evaluated and diagnosed by `claude-opus-5.6`.
+
 ## Install
 
 In the `opencode.json` of your project, with OpenCode 2:
