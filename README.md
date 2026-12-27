@@ -106,7 +106,8 @@ The settings for OpenCode (those for Mistral Vibe are in [`.vibe/config.toml`](.
 ```
 
 ```toml
-# Same models as in .opencode/opencode.json. The model of each agent is in agents/<agent-name>.toml.
+# Same models as in .opencode/opencode.json. 
+# The model of each agent is in agents/<agent-name>.toml.
 active_model = "mistral-5-0-flash"
 
 [[models]]
