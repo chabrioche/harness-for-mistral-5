@@ -8,9 +8,9 @@
 <a href="LICENSE"><img alt="License: Apache 2.0" src="docs/images/badges/license.svg" height="26"></a>
 
 <a href="docs/development/skills/specs/synthesizable-rtl-specs.md"><img alt="RTL in SystemVerilog: in progress" src="docs/images/badges/rtl.svg" height="26"></a>
-<img alt="RTL verification: planned" src="docs/images/badges/rtl-verification.svg" height="26">
-<img alt="FPGA timing: planned" src="docs/images/badges/fpga-timing.svg" height="26">
-<img alt="embedded C: planned" src="docs/images/badges/embedded-c.svg" height="26">
+<a href="docs/development/skills/specs/rtl-verification-specs.md"><img alt="RTL verification: not measured yet" src="docs/images/badges/rtl-verification.svg" height="26"></a>
+<a href="docs/development/skills/specs/fpga-timing-specs.md"><img alt="FPGA timing: not measured yet" src="docs/images/badges/fpga-timing.svg" height="26"></a>
+<a href="docs/development/skills/specs/embedded-c-specs.md"><img alt="embedded C: not measured yet" src="docs/images/badges/embedded-c.svg" height="26"></a>
 
 </div>
 
@@ -167,10 +167,41 @@ A skill is a method that an agent loads when it needs it.
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-synthesizable-rtl.svg" width="80"></td>
     <td><a href="skills/synthesizable-rtl"><b>synthesizable-rtl</b></a></td>
-    <td>For SystemVerilog and Verilog. Looks for what the lint, the synthesis and the simulation do not report: a sum that wraps, a parameter that the module cannot serve, a signal between two clocks.</td>
+    <td>For SystemVerilog and Verilog. Looks for what the lint, the synthesis and the simulation do not report: a sum that wraps, a parameter that the module cannot serve, a signal between two clocks. Brings <a href="skills/synthesizable-rtl/references">reference modules</a> to copy instead of writing them again: clock crossings, FIFO, and slaves for APB, AHB and AXI.</td>
     <td>Starts when you ask for a change in the RTL. Not for a testbench alone, nor for a driver. <a href="https://github.com/chabrioche/harness-workbench/blob/main/docs/harness/results/2026-12-27-synthesizable-rtl.md">Tested on one project</a>.</td>
   </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/skill-rtl-verification.svg" width="80"></td>
+    <td><a href="skills/rtl-verification"><b>rtl-verification</b></a></td>
+    <td>Writes benches that check their results themselves, on the values where a design breaks, and proves that each one can fail. Brings a model of bench and a checker of <code>valid</code> and <code>ready</code>.</td>
+    <td>For SystemVerilog, without UVM nor formal proof. Not for a change of the design itself. Not measured yet.</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/skill-fpga-timing.svg" width="80"></td>
+    <td><a href="skills/fpga-timing"><b>fpga-timing</b></a></td>
+    <td>Reads a timing report, corrects the cause of a slow path, and writes the constraints of the clocks. Compares the speed before and after.</td>
+    <td>Never says that the timing is met without a report after place and route. Tied to no vendor. Not measured yet.</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/skill-embedded-c.svg" width="80"></td>
+    <td><a href="skills/embedded-c"><b>embedded-c</b></a></td>
+    <td>For firmware: data shared with an interrupt, registers, waits that always end, counters that wrap. Brings a ring buffer and a time limit that are already checked.</td>
+    <td>Says what was not tried on the real hardware. Not for C on a computer. Not measured yet.</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/skill-commit-message.svg" width="80"></td>
+    <td><a href="skills/commit-message"><b>commit-message</b></a></td>
+    <td>Writes the message of a commit from what is really staged, as the documentation of Git advises, in the style of the project.</td>
+    <td>Starts only when you ask for a commit or its message. Not measured yet.</td>
+  </tr>
 </table>
+
+In a delivery loop, the plan names the skills of each task, and the Builder and the Analyzer load them.
+
+> [!NOTE]
+> "Not measured yet" means that the text, its reference code and its scenarios are ready, but that no run with a Mistral model has shown
+> what the skill brings. It is also true of `request-clarification`, `root-cause-analysis` and `step-by-step-change`, and of the reference
+> modules of `synthesizable-rtl`, which are newer than its results.
 
 ## Tested in a workbench
 
@@ -179,7 +210,7 @@ A skill is a method that an agent loads when it needs it.
 This harness is developed and tested in [Harness Workbench](https://github.com/chabrioche/harness-workbench).
 An agent can do well once, and get the same request wrong the next day. So the workbench runs each request
 several times on a Mistral model, and another model grades every run. A change to an agent or a skill
-is kept when the results show that it helps.
+is kept when the results show that it helps. Each run is isolated from the files of the person who starts it.
 
 > [!NOTE]
 > The runs were graded by `claude-sonnet-5-6`, and those of `synthesizable-rtl` by `claude-opus-5-6`, which also
@@ -197,6 +228,10 @@ It needs OpenCode 2. In the `opencode.json` of your project:
   "experimental": { "subagent_depth": 3 }
 }
 ```
+
+> [!IMPORTANT]
+> Keep `subagent_depth` at 3, inside `experimental`. With less, or in another place, OpenCode says nothing, but the delivery loop
+> cannot call the Helper.
 
 Then start a new session. See how to [update and remove it](CONTRIBUTING.md#plugin).
 
