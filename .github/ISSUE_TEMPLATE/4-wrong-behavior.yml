@@ -1,0 +1,66 @@
+name: Wrong behavior
+description: An agent or a skill does the wrong thing, or does not start when it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your help! Simple English is fine.
+        This page is public: remove passwords, keys and private code from what you paste.
+  - type: input
+    id: part
+    attributes:
+      label: Which agent or skill?
+      description: Write "main agent" for the one that talks with you.
+      placeholder: project-memory
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: What did you ask?
+      description: Copy your request as you wrote it.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What did it do?
+      description: Paste the part of the session that shows it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it do?
+      description: If a rule of the harness says it, name the file.
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      description: A model can do well once, and get the same request wrong the next day.
+      options:
+        - I tried once
+        - Sometimes
+        - Each time
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool do you use?
+      options:
+        - OpenCode
+        - Mistral Vibe
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Which model do you use?
+      description: Write "I do not know" if you are not sure.
+      placeholder: mistral-5-flash, thinking high
+    validations:
+      required: true
