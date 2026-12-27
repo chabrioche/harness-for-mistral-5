@@ -12,9 +12,13 @@ The tree shows only the main files and folders.
 ├── LICENSE                        # Apache 2.0 license
 ├── agents/                        # The agents: one .md file per agent, and its .toml settings for Mistral Vibe
 ├── skills/                        # The skills: one folder per skill
+│   ├── commit-message/            # Writes the message of a commit from what is staged
+│   ├── embedded-c/                # Avoids the faults of firmware that a computer does not show
+│   ├── fpga-timing/               # Corrects a slow path, and writes the constraints
 │   ├── project-memory/            # Keeps knowledge between sessions
 │   ├── request-clarification/     # Makes a vague request clear
 │   ├── root-cause-analysis/       # Finds why something goes wrong
+│   ├── rtl-verification/          # Writes benches that can fail
 │   ├── step-by-step-change/       # Carries out a large change safely
 │   ├── synthesizable-rtl/         # Avoids the faults of RTL that no tool reports
 │   └── test-driven-development/   # Proves that a change works
@@ -182,6 +186,9 @@ OpenCode must allow three levels of agents. `.opencode/opencode.json` sets this,
 
 If it does not allow them, the harness still works: the default agent calls the Builder and the
 Analyzer itself. If they cannot call the Helper, they do its work themselves.
+
+Nothing warns you when the setting is wrong. In OpenCode 2.6.7, with 2, without the setting, or with `subagent_depth` outside
+`experimental`, the Builder of a loop does not have the tool that calls the Helper.
 
 ## Mistral Vibe
 
