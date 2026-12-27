@@ -87,7 +87,8 @@ See [how they work together](docs/development/agents/specs/harness-flow.svg) in 
 > This harness has been tested with `mistral-5-flash`, in OpenCode. In Mistral Vibe, it has not been tested with a real
 > model yet.
 
-The settings for OpenCode:
+The settings for OpenCode (those for Mistral Vibe are in [`.vibe/config.toml`](.vibe/config.toml) and
+`agents/<agent>.toml`):
 
 ```json
 {
@@ -183,7 +184,7 @@ Then start a new session. See how to [update and remove it](CONTRIBUTING.md#plug
 ### Mistral Vibe
 
 Copy `AGENTS.md`, `agents/`, `skills/` and `.vibe/` into your project, trust its folder, then start
-a new session. The agents use the model of the session. See [what differs](CONTRIBUTING.md#mistral-vibe).
+a new session. If your project already has a `.vibe/config.toml`, add the settings of this one to it. See [what differs](CONTRIBUTING.md#mistral-vibe).
 
 ## License
 
