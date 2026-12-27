@@ -18,7 +18,8 @@ The tree shows only the main files and folders.
 │   ├── step-by-step-change/       # Carries out a large change safely
 │   └── test-driven-development/   # Proves that a change works
 ├── docs/                          # Specifications
-├── tests/                         # Tests of the plugin
+├── tests/                         # Tests of the plugin and of the script
+├── scripts/                       # Brings the tested harness here
 ├── package.json                   # Plugin: description
 ├── hooks/                         # Plugin: gives the agents, the skills and AGENTS.md to each session
 ├── .opencode/                     # OpenCode: links and settings
@@ -32,6 +33,8 @@ When you add an agent or a skill, you do not need to change this folder.
 
 - Write all files in English.
 - Edit agents in `agents/` and skills in `skills/`. Do not edit them through the links.
+- `AGENTS.md`, `agents/`, `skills/` and `.opencode/` come from the workbench. See
+  [how they are updated](#update-the-harness).
 - `AGENTS.md` must work in any project. Put the rules of this repository here, not in `AGENTS.md`.
 
 ## Agent format
@@ -118,6 +121,25 @@ The tool writes its reports in a `reports/` folder. Do not commit this folder.
 
 Read the results with care, because some alerts are wrong.
 They do not block a pull request.
+
+## Update the harness
+
+The harness is changed and tested in [Harness Workbench](https://github.com/chabrioche/harness-workbench), in its
+`inputs/harness/` folder, then published here. Once a version is merged there, the maintainer runs:
+
+```sh
+python3 scripts/update_from_workbench.py
+```
+
+The script takes the harness from the `main` branch of the workbench, commits it here on a new branch and runs the tests.
+It never pushes: read the changes, push the branch, then open a pull request. When it is merged, the projects that use the
+plugin update themselves.
+
+- It changes only what the harness contains. The README, the documentation and the plugin are left alone.
+- It stops when it finds a secret, or a file that was changed here and not in the workbench. When a pull request changes
+  such a file here, bring the change to the workbench too.
+- It does not notice a file that was deleted here, or put back to an older version: read the changes.
+- It does not know whether the version was tested.
 
 ## Plugin
 
