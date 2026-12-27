@@ -2,15 +2,15 @@
 
 <h1><img alt="Agentic Harness for Mistral 5" src="docs/images/hero.svg" width="100%"></h1>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/chabrioche/harness-for-mistral-5/ci.yml?branch=main&style=flat-square&label=CI&labelColor=18181b)](https://github.com/chabrioche/harness-for-mistral-5/actions/workflows/ci.yml)
-[![Made for Mistral Vibe](https://img.shields.io/badge/made_for-Mistral_Vibe-fa500f?style=flat-square&labelColor=18181b&logo=mistralai&logoColor=white)](https://docs.mistral.ai/vibe/code/overview)
-[![Made for OpenCode v2](https://img.shields.io/badge/made_for-OpenCode_v2-fa500f?style=flat-square&labelColor=18181b&logo=opencode&logoColor=white)](https://opencode.ai/docs)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-ff8204?style=flat-square&labelColor=18181b)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/chabrioche/harness-for-mistral-5/ci.yml?branch=main&style=flat-square&label=CI&labelColor=101a33)](https://github.com/chabrioche/harness-for-mistral-5/actions/workflows/ci.yml)
+[![Made for Mistral Vibe](https://img.shields.io/badge/made_for-Mistral_Vibe-0b4fa8?style=flat-square&labelColor=101a33&logo=mistralai&logoColor=white)](https://docs.mistral.ai/vibe/code/overview)
+[![Made for OpenCode v2](https://img.shields.io/badge/made_for-OpenCode_v2-0b4fa8?style=flat-square&labelColor=101a33&logo=opencode&logoColor=white)](https://opencode.ai/docs)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-2468cc?style=flat-square&labelColor=101a33)](LICENSE)
 
-[![RTL in SystemVerilog: in progress](https://img.shields.io/badge/RTL-in_progress-ff8204?style=flat-square&labelColor=18181b)](docs/development/skills/specs/synthesizable-rtl-specs.md)
-![RTL verification: planned](https://img.shields.io/badge/RTL_verification-planned-71717a?style=flat-square&labelColor=18181b)
-![FPGA timing: planned](https://img.shields.io/badge/FPGA_timing-planned-71717a?style=flat-square&labelColor=18181b)
-![embedded C: planned](https://img.shields.io/badge/embedded_C-planned-71717a?style=flat-square&labelColor=18181b)
+[![RTL in SystemVerilog: in progress](https://img.shields.io/badge/RTL-in_progress-2468cc?style=flat-square&labelColor=101a33)](docs/development/skills/specs/synthesizable-rtl-specs.md)
+![RTL verification: planned](https://img.shields.io/badge/RTL_verification-planned-5a6680?style=flat-square&labelColor=101a33)
+![FPGA timing: planned](https://img.shields.io/badge/FPGA_timing-planned-5a6680?style=flat-square&labelColor=101a33)
+![embedded C: planned](https://img.shields.io/badge/embedded_C-planned-5a6680?style=flat-square&labelColor=101a33)
 
 </div>
 
@@ -166,7 +166,7 @@ A skill is a method that an agent loads when it needs it.
 
 ## Tested in a workbench
 
-<p><img alt="Mugs pass one by one under a tester that grades them. A cat with a hard hat pushes the bad one off the bench." src="docs/images/workbench.svg" width="100%"></p>
+<p><img alt="Results pass one by one on a wire: most have a check mark and one has a cross. A tabby cat with a hard hat inspects them." src="docs/images/workbench.svg" width="100%"></p>
 
 This harness is developed and tested in [Harness Workbench](https://github.com/chabrioche/harness-workbench).
 An agent can do well once, and get the same request wrong the next day. So the workbench runs each request
