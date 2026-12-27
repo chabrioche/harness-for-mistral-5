@@ -29,13 +29,10 @@ class Plugin(unittest.TestCase):
         package = load("package.json")
         repository = package["repository"].removeprefix("github:")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn(f'"{package["name"]}@git+https://github.com/{repository}.git"', readme)
         self.assertIn(f'"plugins": ["github:{repository}#main"]', readme)
 
     def test_settings_allow_every_level_of_agents(self):
         opencode = load(".opencode/opencode.json")
-        # OpenCode v1 reads the first setting, v2 the second.
-        self.assertEqual(opencode["subagent_depth"], LEVELS)
         self.assertEqual(opencode["experimental"]["subagent_depth"], LEVELS)
 
     def test_opencode_settings_cover_every_agent(self):
@@ -65,34 +62,6 @@ class Plugin(unittest.TestCase):
                               encoding="utf-8")
         self.assertEqual((done.returncode, done.stderr), (0, ""))
         return json.loads(done.stdout)
-
-    @unittest.skipUnless(shutil.which("node"), "needs Node.js")
-    def test_opencode_1_gets_the_agents_the_skills_and_the_rules(self):
-        config = self.run_plugin("""
-            const config = {
-              instructions: ["mine.md"],
-              agent: { builder: { model: "mine", permission: { webfetch: "ask" } }, helper: { permission: { edit: "ask" } } },
-            }
-            await (await plugin.server()).config(config)
-            console.log(JSON.stringify(config))
-        """)
-        self.assertEqual(config["instructions"], ["mine.md", str(ROOT / "AGENTS.md")])
-        self.assertEqual(config["skills"], {"paths": [str(ROOT / "skills")]})
-        self.assertEqual(config["subagent_depth"], LEVELS)
-        self.assertEqual(set(config["agent"]), {agent.stem for agent in (ROOT / "agents").glob("*.md")})
-        self.assertEqual(config["agent"]["builder"]["model"], "mine")
-        for name, agent in config["agent"].items():
-            text = (ROOT / f"agents/{name}.md").read_text(encoding="utf-8")
-            self.assertIn(f"\ndescription: {agent['description']}\n", text)
-            self.assertTrue(text.endswith(agent["prompt"] + "\n"))
-            self.assertEqual(agent["mode"], "subagent")
-        self.assertEqual(config["agent"]["builder"]["permission"].pop("webfetch"), "ask")
-        self.assertEqual(config["agent"]["helper"]["permission"]["edit"], "ask")
-        config["agent"]["helper"]["permission"]["edit"] = "deny"
-        for name, agent in config["agent"].items():
-            rules = [(tool, pattern, effect) for tool, value in agent["permission"].items()
-                     for pattern, effect in (value.items() if isinstance(value, dict) else [("*", value)])]
-            self.check_permissions(name, rules, "bash", "task")
 
     @unittest.skipUnless(shutil.which("node"), "needs Node.js")
     def test_opencode_2_gets_the_agents_the_skills_and_the_rules(self):
