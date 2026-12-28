@@ -237,7 +237,7 @@ Then start a new session. See how to [update and remove it](CONTRIBUTING.md#plug
 
 > [!NOTE]
 > The Mistral Vibe application does not yet support an agentic depth greater than 2; for the time being,
-> only OpenCode can be used for this harness.
+> only OpenCode can be used for this harness. See [issue#1641](https://github.com/mistralai/mistral-vibe/issues/1641).
 
 ### Mistral Vibe
 
