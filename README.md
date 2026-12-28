@@ -235,6 +235,10 @@ It needs OpenCode 2. In the `opencode.json` of your project:
 
 Then start a new session. See how to [update and remove it](CONTRIBUTING.md#plugin).
 
+> [!NOTE]
+> The Mistral Vibe application does not yet support an agentic depth greater than 2; for the time being,
+> only OpenCode can be used for this harness.
+
 ### Mistral Vibe
 
 Copy `AGENTS.md`, `agents/`, `skills/` and `.vibe/` into your project, trust its folder, then start
