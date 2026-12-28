@@ -167,7 +167,7 @@ A skill is a method that an agent loads when it needs it.
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-synthesizable-rtl.svg" width="80"></td>
     <td><a href="skills/synthesizable-rtl"><b>synthesizable-rtl</b></a></td>
-    <td>For SystemVerilog and Verilog. Looks for what the lint, the synthesis and the simulation do not report: a sum that wraps, a parameter that the module cannot serve, a signal between two clocks. Brings <a href="skills/synthesizable-rtl/references">reference modules</a> to copy instead of writing them again: clock crossings, FIFO, and slaves for APB, AHB and AXI.</td>
+    <td>For SystemVerilog and Verilog. Looks for what the lint, the synthesis and the simulation do not report: a sum that wraps, a parameter that the module cannot serve, a signal between two clocks. Brings <a href="skills/synthesizable-rtl/references">reference modules</a> to copy instead of writing them again: clock crossings, FIFO, memories, arbiter, interrupts, AXI-Stream, and slaves, masters, bridges and crossbars for APB, AHB and AXI.</td>
     <td>Starts when you ask for a change in the RTL. Not for a testbench alone, nor for a driver. <a href="https://github.com/chabrioche/harness-workbench/blob/main/docs/harness/results/2026-12-27-synthesizable-rtl.md">Tested on one project</a>.</td>
   </tr>
   <tr>
