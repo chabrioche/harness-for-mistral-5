@@ -7,7 +7,6 @@
 <a href="https://opencode.ai/docs"><img alt="Made for OpenCode v2" src="docs/images/badges/made-for-opencode-v2.svg" height="26"></a>
 <a href="LICENSE"><img alt="License: Apache 2.0" src="docs/images/badges/license.svg" height="26"></a>
 
-<a href="docs/development/skills/specs/synthesizable-rtl-specs.md"><img alt="RTL in SystemVerilog: in progress" src="docs/images/badges/rtl.svg" height="26"></a>
 <a href="docs/development/skills/specs/rtl-verification-specs.md"><img alt="RTL verification: not measured yet" src="docs/images/badges/rtl-verification.svg" height="26"></a>
 <a href="docs/development/skills/specs/fpga-timing-specs.md"><img alt="FPGA timing: not measured yet" src="docs/images/badges/fpga-timing.svg" height="26"></a>
 <a href="docs/development/skills/specs/embedded-c-specs.md"><img alt="Embedded C: not measured yet" src="docs/images/badges/embedded-c.svg" height="26"></a>
@@ -153,11 +152,6 @@ A skill is a method that an agent loads when it needs it.
     <td>Carries out a large change in small steps that each leave the project working, and compares it before and after.</td>
   </tr>
   <tr>
-    <td width="80"><img alt="" src="docs/images/skill-synthesizable-rtl.svg" width="80"></td>
-    <td><a href="skills/synthesizable-rtl"><b>synthesizable-rtl</b></a></td>
-    <td>For SystemVerilog and Verilog. Looks for what the lint, the synthesis and the simulation do not report: a sum that wraps, a parameter that the module cannot serve, a signal between two clocks. Brings <a href="skills/synthesizable-rtl/references">reference modules</a>, each with a card of its checks, to copy instead of writing them again: clock crossings, FIFO, memories, arbiter, interrupts, AXI-Stream, and slaves, masters, bridges and crossbars for APB, AHB and AXI.</td>
-  </tr>
-  <tr>
     <td width="80"><img alt="" src="docs/images/skill-rtl-verification.svg" width="80"></td>
     <td><a href="skills/rtl-verification"><b>rtl-verification</b></a></td>
     <td>Writes benches that check their results themselves, on the values where a design breaks, and proves that each one can fail. Brings a model of bench and a checker of <code>valid</code> and <code>ready</code>.</td>
@@ -183,8 +177,7 @@ In a delivery loop, the plan names the skills of each task, and the Builder and 
 
 > [!NOTE]
 > "Not measured yet" means that the text, its reference code and its scenarios are ready, but that no run with a Mistral model has shown
-> what the skill brings. It is also true of `request-clarification`, `root-cause-analysis` and `step-by-step-change`, and of the reference
-> modules of `synthesizable-rtl`, which are newer than its results.
+> what the skill brings. It is also true of `request-clarification`, `root-cause-analysis` and `step-by-step-change`.
 
 ## Tested in a workbench
 
@@ -196,8 +189,7 @@ several times on a Mistral model, and another model grades every run. A change t
 is kept when the results show that it helps. Each run is isolated from the files of the person who starts it.
 
 > [!NOTE]
-> The runs were graded by `claude-sonnet-5-6`, and those of `synthesizable-rtl` by `claude-opus-5-6`, which also
-> diagnosed the results.
+> The runs were graded by `claude-sonnet-5-6`.
 
 ## Install
 

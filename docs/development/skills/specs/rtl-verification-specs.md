@@ -8,7 +8,7 @@ Ids are never reused. The next is RV-15.
 ## 1. Why
 
 A bench can pass and prove little: it checks the easy values, copies the faults of the design, or prints an error that no command sees.
-In the [runs of `synthesizable-rtl`](https://github.com/chabrioche/harness-workbench/blob/main/docs/harness/results/2026-12-27-synthesizable-rtl.md),
+In the [runs of `synthesizable-rtl`, a skill that has left the harness since](https://github.com/chabrioche/harness-workbench/blob/main/docs/harness/results/2026-12-27-synthesizable-rtl.md),
 the 4 runs without the skill got only "partial" on "The benches check a negative trim, through the bus". The rest is assumed.
 
 ## 2. Rules
@@ -44,7 +44,7 @@ the 4 runs without the skill got only "partial" on "The benches check a negative
 | --- | --- | --- |
 | UVM and cocotb | SystemVerilog only, and what the project already uses | One small method first. The rules do not depend on the language |
 | Formal verification | Not taught. Used when the project has it | It needs its own tools and method: a later skill |
-| Limit with `synthesizable-rtl` | A request that changes the RTL belongs to `synthesizable-rtl`, with its bench | The two descriptions say it, and neither names the other |
+| Limit with a change of the RTL | A request that changes the RTL is not for this skill, even if it needs a bench | The description says it. `synthesizable-rtl` took these requests until 2026-12-30, when it moved out of the harness and became `design-rtl` |
 
 ## 4. How to test it
 
