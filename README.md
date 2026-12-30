@@ -50,37 +50,31 @@ It gives the following method:
     <th width="80">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
     <th align="left">Agent</th>
     <th align="left">What it does</th>
-    <th align="left">Its limits</th>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/agent-main.svg" width="80"></td>
     <td><b>Main agent</b></td>
     <td>Talks with you. Asks who writes the plan and who does the work, and can do both itself.</td>
-    <td>Changes no file before you answer.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/agent-analyzer.svg" width="80"></td>
     <td><b>Analyzer</b></td>
     <td>Explains code, writes the plan of a change, and reviews the work of the others.</td>
-    <td>Only reads: it never changes a file.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/agent-builder.svg" width="80"></td>
     <td><b>Builder</b></td>
     <td>Carries out one task of the plan, runs its checks, and fixes what the review found.</td>
-    <td>Changes only the files of its task.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/agent-orchestrator.svg" width="80"></td>
     <td><b>Orchestrator</b></td>
     <td>Gives each task to a Builder and has every build and every fix reviewed by an Analyzer.</td>
-    <td>Writes no code. Stops a task after two failed fixes.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/agent-helper.svg" width="80"></td>
     <td><b>Helper</b></td>
     <td>Searches the code, runs the tests and reads long logs, then returns the few lines that matter.</td>
-    <td>Edits nothing and judges nothing.</td>
   </tr>
 </table>
 
@@ -132,67 +126,56 @@ A skill is a method that an agent loads when it needs it.
     <th width="80">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
     <th align="left">Skill</th>
     <th align="left">What it does</th>
-    <th align="left">Its limits</th>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-project-memory.svg" width="80"></td>
     <td><a href="skills/project-memory"><b>project-memory</b></a></td>
     <td>Keeps the plan, the decisions and what was learned in small Markdown files, so that a new session does not start from nothing.</td>
-    <td>Proposes what to keep: you decide. Never keeps a secret.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-test-driven-development.svg" width="80"></td>
     <td><a href="skills/test-driven-development"><b>test-driven-development</b></a></td>
     <td>Writes a check first, sees it fail, then does the work until it passes. For code, and for anything that can be checked.</td>
-    <td>Starts only when you ask for it. Never weakens a check to make it pass.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-request-clarification.svg" width="80"></td>
     <td><a href="skills/request-clarification"><b>request-clarification</b></a></td>
     <td>Turns a vague request into a need that you agree on, before any plan. Looks for the answers in the project first, then asks what only you know.</td>
-    <td>Starts only when you ask for it. Asks four questions at most in one go, and changes no file of the project.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-root-cause-analysis.svg" width="80"></td>
     <td><a href="skills/root-cause-analysis"><b>root-cause-analysis</b></a></td>
     <td>Reproduces a problem, tests one possible cause at a time, and proves the real one.</td>
-    <td>Starts when you ask for a cause, or when a first fix did not work. Fixes only if you ask for it.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-step-by-step-change.svg" width="80"></td>
     <td><a href="skills/step-by-step-change"><b>step-by-step-change</b></a></td>
     <td>Carries out a large change in small steps that each leave the project working, and compares it before and after.</td>
-    <td>Starts only when you ask for it. Goes back to the last good step after two failed attempts.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-synthesizable-rtl.svg" width="80"></td>
     <td><a href="skills/synthesizable-rtl"><b>synthesizable-rtl</b></a></td>
     <td>For SystemVerilog and Verilog. Looks for what the lint, the synthesis and the simulation do not report: a sum that wraps, a parameter that the module cannot serve, a signal between two clocks. Brings <a href="skills/synthesizable-rtl/references">reference modules</a>, each with a card of its checks, to copy instead of writing them again: clock crossings, FIFO, memories, arbiter, interrupts, AXI-Stream, and slaves, masters, bridges and crossbars for APB, AHB and AXI.</td>
-    <td>Starts when you ask for a change in the RTL. Not for a testbench alone, nor for a driver. <a href="https://github.com/chabrioche/harness-workbench/blob/main/docs/harness/results/2026-12-27-synthesizable-rtl.md">Tested on one project</a>.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-rtl-verification.svg" width="80"></td>
     <td><a href="skills/rtl-verification"><b>rtl-verification</b></a></td>
     <td>Writes benches that check their results themselves, on the values where a design breaks, and proves that each one can fail. Brings a model of bench and a checker of <code>valid</code> and <code>ready</code>.</td>
-    <td>For SystemVerilog, without UVM nor formal proof. Not for a change of the design itself. Not measured yet.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-fpga-timing.svg" width="80"></td>
     <td><a href="skills/fpga-timing"><b>fpga-timing</b></a></td>
     <td>Reads a timing report, corrects the cause of a slow path, and writes the constraints of the clocks. Compares the speed before and after.</td>
-    <td>Never says that the timing is met without a report after place and route. Tied to no vendor. Not measured yet.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-embedded-c.svg" width="80"></td>
     <td><a href="skills/embedded-c"><b>embedded-c</b></a></td>
     <td>For firmware: data shared with an interrupt, registers, waits that always end, counters that wrap. Brings a ring buffer and a time limit that are already checked.</td>
-    <td>Says what was not tried on the real hardware. Not for C on a computer. Not measured yet.</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/skill-commit-message.svg" width="80"></td>
     <td><a href="skills/commit-message"><b>commit-message</b></a></td>
     <td>Writes the message of a commit from what is really staged, as the documentation of Git advises, in the style of the project.</td>
-    <td>Starts only when you ask for a commit or its message. Not measured yet.</td>
   </tr>
 </table>
 
