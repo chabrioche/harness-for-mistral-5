@@ -10,7 +10,7 @@
 <a href="docs/development/skills/specs/synthesizable-rtl-specs.md"><img alt="RTL in SystemVerilog: in progress" src="docs/images/badges/rtl.svg" height="26"></a>
 <a href="docs/development/skills/specs/rtl-verification-specs.md"><img alt="RTL verification: not measured yet" src="docs/images/badges/rtl-verification.svg" height="26"></a>
 <a href="docs/development/skills/specs/fpga-timing-specs.md"><img alt="FPGA timing: not measured yet" src="docs/images/badges/fpga-timing.svg" height="26"></a>
-<a href="docs/development/skills/specs/embedded-c-specs.md"><img alt="embedded C: not measured yet" src="docs/images/badges/embedded-c.svg" height="26"></a>
+<a href="docs/development/skills/specs/embedded-c-specs.md"><img alt="Embedded C: not measured yet" src="docs/images/badges/embedded-c.svg" height="26"></a>
 
 </div>
 
@@ -205,7 +205,7 @@ In a delivery loop, the plan names the skills of each task, and the Builder and 
 
 ## Tested in a workbench
 
-<p><img alt="Mugs pass one by one under a tester that grades them. A tabby cat with a hard hat pushes the bad one off the bench." src="docs/images/workbench.svg" width="100%"></p>
+<p><img alt="Three rows of discs, one for each run of a request. A few are cut in half, then become full." src="docs/images/workbench.svg" width="100%"></p>
 
 This harness is developed and tested in [Harness Workbench](https://github.com/chabrioche/harness-workbench).
 An agent can do well once, and get the same request wrong the next day. So the workbench runs each request
