@@ -12,6 +12,7 @@ The tree shows only the main files and folders.
 ├── LICENSE                        # Apache 2.0 license
 ├── agents/                        # The agents: one .md file per agent, and its .toml settings for Mistral Vibe
 ├── skills/                        # The skills: one folder per skill
+│   ├── code-review/               # Reviews with the points of REVIEW.md
 │   ├── commit-message/            # Writes the message of a commit from what is staged
 │   ├── embedded-c/                # Avoids the faults of firmware that a computer does not show
 │   ├── fpga-timing/               # Corrects a slow path, and writes the constraints

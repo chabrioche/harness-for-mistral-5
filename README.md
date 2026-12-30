@@ -173,6 +173,11 @@ A skill is a method that an agent loads when it needs it.
     <td>For firmware: data shared with an interrupt, registers, waits that always end, counters that wrap. Brings a ring buffer and a time limit that are already checked.</td>
   </tr>
   <tr>
+    <td width="80"><img alt="" src="docs/images/skill-code-review.svg" width="80"></td>
+    <td><a href="skills/code-review"><b>code-review</b></a></td>
+    <td>Reviews code in any language and applies the points that you write in a <code>REVIEW.md</code>, then says what became of each one. Ask for a new point, and it adds it to the file.</td>
+  </tr>
+  <tr>
     <td width="80"><img alt="" src="docs/images/skill-commit-message.svg" width="80"></td>
     <td><a href="skills/commit-message"><b>commit-message</b></a></td>
     <td>Writes the message of a commit from what is really staged, as the documentation of Git advises, in the style of the project.</td>
