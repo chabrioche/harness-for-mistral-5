@@ -37,7 +37,7 @@ the report clean and the hardware wrong. That `mistral-5-flash` makes these faul
 
 - **FT-13**: It is used when a frequency is missed, for a timing report, or for constraints.
 - **FT-14**: It is not used for a change of the RTL without a question of timing, a testbench, or the speed of software.
-- **FT-15**: It names no vendor and no tool, as `synthesizable-rtl`, and copies no guide of a vendor.
+- **FT-15**: It names no vendor and no tool, and copies no guide of a vendor.
 
 ## 3. Choices
 
