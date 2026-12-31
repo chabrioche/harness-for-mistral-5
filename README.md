@@ -7,10 +7,6 @@
 <a href="https://opencode.ai/docs"><img alt="Made for OpenCode v2" src="docs/images/badges/made-for-opencode-v2.svg" height="26"></a>
 <a href="LICENSE"><img alt="License: Apache 2.0" src="docs/images/badges/license.svg" height="26"></a>
 
-<a href="docs/development/skills/specs/rtl-verification-specs.md"><img alt="RTL verification: not measured yet" src="docs/images/badges/rtl-verification.svg" height="26"></a>
-<a href="docs/development/skills/specs/fpga-timing-specs.md"><img alt="FPGA timing: not measured yet" src="docs/images/badges/fpga-timing.svg" height="26"></a>
-<a href="docs/development/skills/specs/embedded-c-specs.md"><img alt="Embedded C: not measured yet" src="docs/images/badges/embedded-c.svg" height="26"></a>
-
 </div>
 
 **Small models need a good method.**
@@ -118,7 +114,7 @@ thinking = "high"
 
 ## The skills
 
-A skill is a method that an agent loads when it needs it.
+A skill is a method that an agent loads when it needs it. These ones serve any project, whatever its language or its field.
 
 <table>
   <tr>
@@ -152,21 +148,6 @@ A skill is a method that an agent loads when it needs it.
     <td>Carries out a large change in small steps that each leave the project working, and compares it before and after.</td>
   </tr>
   <tr>
-    <td width="80"><img alt="" src="docs/images/skill-rtl-verification.svg" width="80"></td>
-    <td><a href="skills/rtl-verification"><b>rtl-verification</b></a></td>
-    <td>Writes benches that check their results themselves, on the values where a design breaks, and proves that each one can fail. Brings a model of bench and a checker of <code>valid</code> and <code>ready</code>.</td>
-  </tr>
-  <tr>
-    <td width="80"><img alt="" src="docs/images/skill-fpga-timing.svg" width="80"></td>
-    <td><a href="skills/fpga-timing"><b>fpga-timing</b></a></td>
-    <td>Reads a timing report, corrects the cause of a slow path, and writes the constraints of the clocks. Compares the speed before and after.</td>
-  </tr>
-  <tr>
-    <td width="80"><img alt="" src="docs/images/skill-embedded-c.svg" width="80"></td>
-    <td><a href="skills/embedded-c"><b>embedded-c</b></a></td>
-    <td>For firmware: data shared with an interrupt, registers, waits that always end, counters that wrap. Brings a ring buffer and a time limit that are already checked.</td>
-  </tr>
-  <tr>
     <td width="80"><img alt="" src="docs/images/skill-commit-message.svg" width="80"></td>
     <td><a href="skills/commit-message"><b>commit-message</b></a></td>
     <td>Writes the message of a commit from what is really staged, as the documentation of Git advises, in the style of the project.</td>
@@ -176,8 +157,8 @@ A skill is a method that an agent loads when it needs it.
 In a delivery loop, the plan names the skills of each task, and the Builder and the Analyzer load them.
 
 > [!NOTE]
-> "Not measured yet" means that the text, its reference code and its scenarios are ready, but that no run with a Mistral model has shown
-> what the skill brings. It is also true of `request-clarification`, `root-cause-analysis` and `step-by-step-change`.
+> `request-clarification`, `root-cause-analysis` and `step-by-step-change` are not measured yet: their text and their scenarios are ready,
+> but no run with a Mistral model has shown what they bring.
 
 ## Tested in a workbench
 
