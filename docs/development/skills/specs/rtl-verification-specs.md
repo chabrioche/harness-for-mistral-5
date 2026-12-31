@@ -44,7 +44,7 @@ the 4 runs without the skill got only "partial" on "The benches check a negative
 | --- | --- | --- |
 | UVM and cocotb | SystemVerilog only, and what the project already uses | One small method first. The rules do not depend on the language |
 | Formal verification | Not taught. Used when the project has it | It needs its own tools and method: a later skill |
-| Limit with a change of the RTL | A request that changes the RTL is not for this skill, even if it needs a bench | The description says it. `synthesizable-rtl` took these requests until 2026-12-30, when it moved out of the harness and became `design-rtl` |
+| Limit with a change of the RTL | A request that changes the RTL is not for this skill, even if it needs a bench | The description says it. `synthesizable-rtl` took these requests until 2026-12-30, when it left the harness |
 
 ## 4. How to test it
 
